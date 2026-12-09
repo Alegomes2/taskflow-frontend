@@ -1,16 +1,70 @@
-# React + Vite
+# TaskFlow — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend da TaskFlow API: aplicação de gestão de tarefas com autenticação, em React.
 
-Currently, two official plugins are available:
+Repositório da API: https://github.com/Alegomes2/taskflow-api
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## O que é
 
-## React Compiler
+Interface web que consome a API REST TaskFlow (Node.js + Express + MongoDB + JWT). O usuário cria uma conta, entra com login e gerencia suas tarefas em um painel protegido.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- Cadastro de usuário
+- Login com autenticação via token JWT
+- Painel de tarefas (dashboard) com acesso restrito a usuários autenticados
+- Gestão de tarefas pela API: criar, listar, atualizar e remover tarefas do usuário logado
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Rotas
+
+Verificadas em `src/App.jsx`:
+
+| Rota | Página | Acesso |
+|---|---|---|
+| `/` | Login | Público |
+| `/register` | Cadastro | Público |
+| `/dashboard` | Painel de tarefas | Protegido (`PrivateRoute`) |
+
+## API
+
+A comunicação com a API é feita com Axios, em `src/services/api.js`, com a URL base fixada no código:
+
+```js
+baseURL: "https://taskflow-api-k6ys.onrender.com"
+```
+
+A API expõe autenticação (`POST /api/auth/register`, `POST /api/auth/login`) e CRUD de tarefas (`/api/tasks`), com rotas protegidas por JWT. Para apontar o frontend para outra URL da API, edite `src/services/api.js` — não foi verificada nenhuma configuração por variável de ambiente neste repositório.
+
+## Stack
+
+Verificada em `package.json`:
+
+- React 19
+- Vite 8
+- React Router 7
+- Axios
+- JavaScript (sem TypeScript)
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+Outros scripts verificados em `package.json`:
+
+```bash
+npm run build    # vite build
+npm run lint     # eslint .
+npm run preview  # vite preview
+```
+
+Não há script de testes neste projeto. A API precisa estar disponível na URL acima (ou na URL configurada em `src/services/api.js`) para login, cadastro e tarefas funcionarem.
+
+## Status — o que ainda falta confirmar
+
+- Link de deploy deste frontend (não foi verificado nenhum link público deste repositório; a demonstração verificada é a da SPA `taskflow`: https://taskflow-gules-phi.vercel.app/)
+- Se há suporte a variável de ambiente para a URL da API (não encontrado no código verificado)
+
+---
