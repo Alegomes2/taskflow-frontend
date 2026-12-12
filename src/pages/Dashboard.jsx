@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { filterTasks, getTaskStats } from "../utils/tasks";
 
 import Navbar from "../components/Navbar";
 import TaskForm from "../components/TaskForm";
@@ -127,20 +128,12 @@ export default function Dashboard() {
   // ============================
   // 🔍 FILTRO DE BUSCA
   // ============================
-  const filteredTasks = tasks
-  .filter((task) =>
-    task.title.toLowerCase().includes(search.toLowerCase())
-  )
-  .filter((task) => {
-    if (view === "favorites") return task.favorite;
-    return true;
-  });
+  const filteredTasks = filterTasks(tasks, search, view);
 
   // ============================
   // 📊 ESTATÍSTICAS
   // ============================
-  const total = tasks.length;
-  const completed = tasks.filter((t) => t.completed).length;
+  const { total, completed } = getTaskStats(tasks);
 
   // ============================
   // 🔄 LOAD INICIAL

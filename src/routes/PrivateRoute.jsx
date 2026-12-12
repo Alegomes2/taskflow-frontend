@@ -1,9 +1,8 @@
 import { Navigate } from "react-router-dom";
+import { isAuthenticated } from "../utils/auth";
 
 export default function PrivateRoute({ children }) {
-  const token = localStorage.getItem("token");
-
-  if (!token) {
+  if (!isAuthenticated(localStorage)) {
     return <Navigate to="/" />;
   }
 

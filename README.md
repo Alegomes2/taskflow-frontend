@@ -44,6 +44,7 @@ Verificada em `package.json`:
 - React Router 7
 - Axios
 - JavaScript (sem TypeScript)
+- Vitest (testes)
 
 ## Como rodar
 
@@ -58,9 +59,25 @@ Outros scripts verificados em `package.json`:
 npm run build    # vite build
 npm run lint     # eslint .
 npm run preview  # vite preview
+npm test         # vitest run
 ```
 
-Não há script de testes neste projeto. A API precisa estar disponível na URL acima (ou na URL configurada em `src/services/api.js`) para login, cadastro e tarefas funcionarem.
+## Testes
+
+Testes automatizados com [Vitest](https://vitest.dev/) cobrindo a lógica pura extraída dos componentes em `src/utils/`:
+
+- `tasks.js` — filtro do painel (busca por título + visão de favoritas), estatísticas (total/concluídas) e validação do título da tarefa
+- `auth.js` — guarda de rota: libera o acesso quando há um token salvo
+
+As chamadas à API (Axios), as rotas e os componentes em si não têm testes: a lógica foi extraída para funções puras justamente para ser testada sem mock de rede, de rota ou de DOM.
+
+```bash
+npm test
+```
+
+Pré-requisito: Node.js 22.12 ou superior (exigência do Vitest 5).
+
+A API precisa estar disponível na URL acima (ou na URL configurada em `src/services/api.js`) para login, cadastro e tarefas funcionarem.
 
 ## Status — o que ainda falta confirmar
 

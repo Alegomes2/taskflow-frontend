@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { isValidTaskTitle } from "../utils/tasks";
 
 export default function TaskForm({ onCreate }) {
   const [title, setTitle] = useState("");
 
   const handleSubmit = () => {
-    if (!title) return alert("Digite uma tarefa");
+    if (!isValidTaskTitle(title)) return alert("Digite uma tarefa");
 
     onCreate(title);
     setTitle("");
